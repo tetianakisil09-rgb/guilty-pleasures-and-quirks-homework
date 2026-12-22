@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guilty Pleasures &amp; Secret Quirks — Homework (B2)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FFF7F9;
+      --surface: #FFFBFD;
+      --ink: #3B232B;
+      --charcoal: #583742;
+      --muted: #7C5C67;
+      --rule: #F2D6DE;
+      --rule-strong: #C94A6A;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .feedback-ok {
+      border-color: #C94A6A !important;
+      background-color: #C94A6A !important;
+      color: #FFFFFF !important;
+    }
+
+    .feedback-err {
+      border-color: #A86D7C !important;
+      background-color: #FCE8EE !important;
+      color: #5A2835 !important;
+    }
+
+    .choice-btn.selected {
+      background-color: #3B232B;
+      color: #FFFFFF;
+      border-color: #3B232B;
+    }
+
+    .choice-btn.correct-mark {
+      background-color: #C94A6A;
+      color: #FFFFFF;
+      border-color: #C94A6A;
+    }
+
+    .choice-btn.wrong-mark {
+      background-color: #FCE8EE;
+      color: #7C5C67;
+      border-color: #E3B6C3;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .print-break {
+        page-break-inside: avoid;
+      }
+      .reveal-panel {
+        display: block !important;
+      }
+      textarea, input, select {
+        border-color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#FFF7F9] text-[#3B232B] selection:bg-[#C94A6A] selection:text-white">
+
+  <!-- Sticky Top Header & Progress Indicator -->
+  <header class="sticky top-0 z-30 bg-[#FFF7F9]/95 backdrop-blur-sm border-b border-[#F2D6DE] no-print">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs sm:text-sm font-semibold tracking-wide uppercase text-[#583742]">
+          Guilty Pleasures &amp; Secret Quirks — Homework (B2)
+        </span>
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-[#7C5C67] tabular-nums">
+          <span id="progress-label">0 / 32 checked</span>
+          <button
+            id="check-all-btn"
+            type="button"
+            class="px-3 py-1 border border-[#C94A6A] bg-[#C94A6A] text-white font-medium hover:bg-[#B23D5B] transition-colors cursor-pointer"
+          >
+            Check All
+          </button>
+          <button
+            id="reset-all-btn"
+            type="button"
+            class="px-3 py-1 border border-[#E5B8C5] bg-white text-[#3B232B] font-medium hover:bg-[#FCE8EE] transition-colors cursor-pointer"
+          >
+            Reset All
+          </button>
+          <button
+            id="print-btn"
+            type="button"
+            class="px-3 py-1 border border-[#E5B8C5] bg-white text-[#583742] font-medium hover:border-[#C94A6A] transition-colors cursor-pointer"
+          >
+            Print / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Thin Progress Bar -->
+      <div class="w-full h-1 bg-[#F5DCE3] overflow-hidden">
+        <div id="progress-bar" class="h-full bg-[#C94A6A] transition-all duration-200" style="width: 0%;"></div>
+      </div>
+
+      <!-- Section Navigation -->
+      <nav class="flex items-center gap-2 overflow-x-auto pb-0.5 text-xs sm:text-sm" aria-label="Homework sections">
+        <a href="#sec-vocab" class="px-2.5 py-1 border border-[#E5B8C5] bg-white text-[#583742] hover:border-[#C94A6A] whitespace-nowrap">1. Vocabulary</a>
+        <a href="#sec-grammar" class="px-2.5 py-1 border border-[#E5B8C5] bg-white text-[#583742] hover:border-[#C94A6A] whitespace-nowrap">2. Grammar Contrast</a>
+        <a href="#sec-errors" class="px-2.5 py-1 border border-[#E5B8C5] bg-white text-[#583742] hover:border-[#C94A6A] whitespace-nowrap">3. Error Correction</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
+
+    <!-- Document Title Block -->
+    <section class="border-b-2 border-[#C94A6A] pb-6">
+      <p class="text-xs uppercase tracking-[0.14em] text-[#7C5C67] mb-2">Upper-Intermediate Review Worksheet</p>
+      <h1 class="font-serif-editorial text-3xl sm:text-5xl font-semibold tracking-tight text-[#3B232B] leading-tight">
+        Guilty Pleasures &amp; Secret Quirks &mdash; Homework (B2)
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-[#7C5C67] max-w-2xl leading-relaxed">
+        Complete each vocabulary, tense-contrast, and error-correction exercise below. Use the
+        <strong>Check</strong> button right after each exercise to grade it individually, or print/save this page as a PDF.
+      </p>
+    </section>
+
+    <!-- SECTION 1: VOCABULARY PRACTICE -->
+    <section id="sec-vocab" class="space-y-6 scroll-mt-28">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#F2D6DE] pb-3">
+        <h2 class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#3B232B]">
+          1. Vocabulary Practice
+        </h2>
+        <div class="flex items-center gap-2 no-print">
+          <button id="reset-vocab-btn" type="button" class="px-3.5 py-1.5 text-xs sm:text-sm border border-[#E5B8C5] bg-white text-[#3B232B] hover:bg-[#FCE8EE] cursor-pointer">
+            Reset Vocabulary
+          </button>
+        </div>
+      </div>
+
+      <!-- Phrase Bank (All 12 Target Phrases) -->
+      <div class="bg-white border border-[#F2D6DE] p-4 sm:p-5 print-break">
+        <p class="text-xs uppercase tracking-wider font-semibold text-[#7C5C67] mb-2.5">
+          Target Phrase Bank (12 expressions)
+        </p>
+        <div class="flex flex-wrap gap-2 text-xs sm:text-sm text-[#3B232B]">
+          <span class="px-2.5 py-1 bg-[#FFF7F9] border border-[#EBC5D0]">guilty pleasure</span>
+          <span class="px-2.5 py-1 bg-[#FFF7F9] border border-[#EBC5D0]">secret indulgence</span>
+          <span class="px-2.5 py-1 bg-[#FFF7F9] border border-[#EBC5D0]">to be hooked on something</span>
+          <span class="px-2.5 py-1 bg-[#FFF7F9] border border-[#EBC5D0]">to have a soft spot for something</span>
+          <span class="px-2.5 py-1 bg-[#FFF7F9] border border-[#EBC5D0]">to binge-watch</span>
+          <span class="px-2.5 py-1 bg-[#FFF7F9] border border-[#EBC5D0]">to give in to temptation</span>
+          <span class="px-2.5 py-1 bg-[#FFF7F9] border border-[#EBC5D0]">to have a craving for</span>
+          <span class="px-2.5 py-1 bg-[#FFF7F9] border border-[#EBC5D0]">to be into something</span>
+          <span class="px-2.5 py-1 bg-[#FFF7F9] border border-[#EBC5D0]">to grow out of something</span>
+          <span class="px-2.5 py-1 bg-[#FFF7F9] border border-[#EBC5D0]">to have an unhealthy obsession with</span>
+          <span class="px-2.5 py-1 bg-[#FFF7F9] border border-[#EBC5D0]">to zone out</span>
+          <span class="px-2.5 py-1 bg-[#FFF7F9] border border-[#EBC5D0]">to unwind</span>
+        </div>
+      </div>
+
+      <!-- Part 1A: Gap-Fill with Dropdown Bank (8 items) -->
+      <div class="space-y-4">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-[#583742]">
+          Part A &mdash; Gap-Fill (select the target phrase from the bank)
+        </h3>
+        <div id="vocab-gap-list" class="space-y-3.5"></div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1 no-print">
+          <div class="flex items-center gap-2">
+            <button id="check-vocab-gap-btn" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold border border-[#C94A6A] bg-[#C94A6A] text-white hover:bg-[#B23D5B] cursor-pointer">
+              Check
+            </button>
+            <button id="toggle-vocab-gap-key-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm border border-[#E5B8C5] bg-white text-[#3B232B] hover:bg-[#FCE8EE] cursor-pointer">
+              Show Answer Key
+            </button>
+          </div>
+          <span id="score-vocab-gap" class="text-xs sm:text-sm text-[#7C5C67] tabular-nums"></span>
+        </div>
+        <div id="vocab-gap-key-panel" class="reveal-panel hidden p-4 bg-white border border-[#E5B8C5] text-xs sm:text-sm text-[#3B232B] space-y-1">
+          <p class="font-semibold text-[#C94A6A]">Part A Answer Key</p>
+          <p>1. a soft spot for &middot; 2. guilty pleasure &middot; 3. hooked on &middot; 4. binge-watch &middot; 5. gave in to temptation &middot; 6. grew out of &middot; 7. zone out &middot; 8. unwind</p>
+        </div>
+      </div>
+
+      <!-- Part 1B: Multiple-Choice Meaning & Collocation (4 items) -->
+      <div class="space-y-4 pt-3">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-[#583742]">
+          Part B &mdash; Choose the Best Phrase
+        </h3>
+        <div id="vocab-mcq-list" class="space-y-4"></div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1 no-print">
+          <div class="flex items-center gap-2">
+            <button id="check-vocab-mcq-btn" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold border border-[#C94A6A] bg-[#C94A6A] text-white hover:bg-[#B23D5B] cursor-pointer">
+              Check
+            </button>
+            <button id="toggle-vocab-mcq-key-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm border border-[#E5B8C5] bg-white text-[#3B232B] hover:bg-[#FCE8EE] cursor-pointer">
+              Show Answer Key
+            </button>
+          </div>
+          <span id="score-vocab-mcq" class="text-xs sm:text-sm text-[#7C5C67] tabular-nums"></span>
+        </div>
+        <div id="vocab-mcq-key-panel" class="reveal-panel hidden p-4 bg-white border border-[#E5B8C5] text-xs sm:text-sm text-[#3B232B] space-y-1">
+          <p class="font-semibold text-[#C94A6A]">Part B Answer Key</p>
+          <p>9. secret indulgence &middot; 10. have a craving for &middot; 11. into &middot; 12. an unhealthy obsession</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: GRAMMAR CONTRAST (14 SENTENCES) -->
+    <section id="sec-grammar" class="space-y-6 scroll-mt-28">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#F2D6DE] pb-3">
+        <h2 class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#3B232B]">
+          2. Present Perfect Simple vs. Present Perfect Continuous
+        </h2>
+        <div class="flex items-center gap-2 no-print">
+          <button id="reset-grammar-btn" type="button" class="px-3.5 py-1.5 text-xs sm:text-sm border border-[#E5B8C5] bg-white text-[#3B232B] hover:bg-[#FCE8EE] cursor-pointer">
+            Reset Grammar
+          </button>
+        </div>
+      </div>
+
+      <p class="text-sm sm:text-base text-[#7C5C67]">
+        Select the tense that fits each sentence from our lesson contexts, then click <strong>Check</strong> to see your score and explanation.
+      </p>
+
+      <div id="grammar-list" class="space-y-4"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1 no-print">
+        <div class="flex items-center gap-2">
+          <button id="check-grammar-btn" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold border border-[#C94A6A] bg-[#C94A6A] text-white hover:bg-[#B23D5B] cursor-pointer">
+            Check
+          </button>
+          <button id="toggle-grammar-key-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm border border-[#E5B8C5] bg-white text-[#3B232B] hover:bg-[#FCE8EE] cursor-pointer">
+            Show Reference Note
+          </button>
+        </div>
+        <span id="score-grammar" class="text-xs sm:text-sm text-[#7C5C67] tabular-nums"></span>
+      </div>
+
+      <!-- Self-check explanation toggle -->
+      <div class="border border-[#E5B8C5] bg-white p-4 sm:p-5 print-break">
+        <div id="grammar-key-panel" class="reveal-panel hidden text-sm text-[#3B232B] space-y-1.5 leading-relaxed">
+          <p class="font-semibold text-[#C94A6A]">Quick Tense Reference</p>
+          <p><strong>Present Perfect Simple</strong> (<code>have/has + V3</code>): completed results, totals, quantities (e.g., <em>more than 100 vinyl records</em>, <em>every season</em>, <em>$500</em>), or stative verbs (e.g., <em>always loved</em>, <em>known</em>).</p>
+          <p><strong>Present Perfect Continuous</strong> (<code>have/has been + V-ing</code>): duration, ongoing activity, repetition, or recent habits (e.g., <em>since I was 18</em>, <em>for the past three weeks</em>, <em>lately</em>, <em>recently</em>).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ERROR CORRECTION -->
+    <section id="sec-errors" class="space-y-6 scroll-mt-28">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#F2D6DE] pb-3">
+        <h2 class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#3B232B]">
+          3. Error Correction
+        </h2>
+        <div class="flex items-center gap-2 no-print">
+          <button id="reset-errors-btn" type="button" class="px-3.5 py-1.5 text-xs sm:text-sm border border-[#E5B8C5] bg-white text-[#3B232B] hover:bg-[#FCE8EE] cursor-pointer">
+            Reset Errors
+          </button>
+        </div>
+      </div>
+
+      <p class="text-sm sm:text-base text-[#7C5C67]">
+        Each sentence contains one B2 error (preposition, collocation, time marker, or verb form). Type your corrected sentence and click <strong>Check</strong>.
+      </p>
+
+      <div id="errors-list" class="space-y-4"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1 no-print">
+        <div class="flex items-center gap-2">
+          <button id="check-errors-btn" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold border border-[#C94A6A] bg-[#C94A6A] text-white hover:bg-[#B23D5B] cursor-pointer">
+            Check
+          </button>
+          <button id="toggle-errors-key-btn" type="button" class="px-3.5 py-2 text-xs sm:text-sm border border-[#E5B8C5] bg-white text-[#3B232B] hover:bg-[#FCE8EE] cursor-pointer">
+            Show Answer Key
+          </button>
+        </div>
+        <span id="score-errors" class="text-xs sm:text-sm text-[#7C5C67] tabular-nums"></span>
+      </div>
+
+      <div id="errors-key-panel" class="reveal-panel hidden p-4 bg-white border border-[#E5B8C5] text-xs sm:text-sm text-[#3B232B] space-y-1">
+        <p class="font-semibold text-[#C94A6A]">Error Correction Answer Key</p>
+        <p>1. I have a soft spot <strong>for</strong> old video games. &middot; 2. She has been hooked <strong>on</strong> that reality show since June. &middot; 3. I have <strong>known</strong> my best friend for ten years. &middot; 4. He has been collecting vinyl records <strong>since</strong> 2018. &middot; 5. They have <strong>grown</strong> out of their teenage habits. &middot; 6. We have <strong>binge-watched</strong> three seasons this week.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#F2D6DE] py-6 text-center text-xs text-[#7C5C67] no-print">
+    Guilty Pleasures &amp; Secret Quirks &mdash; B2 Homework Sheet
+  </footer>
+
+  <script>
+    (function () {
+      const PHRASE_BANK = [
+        "guilty pleasure",
+        "secret indulgence",
+        "hooked on",
+        "a soft spot for",
+        "binge-watch",
+        "gave in to temptation",
+        "have a craving for",
+        "into",
+        "grew out of",
+        "an unhealthy obsession with",
+        "zone out",
+        "unwind"
+      ];
+
+      const vocabGapItems = [
+        { id: "vg1", before: "I have always had ", after: " retro arcade games.", answer: "a soft spot for" },
+        { id: "vg2", before: "Watching rug-cleaning clips at 1 a.m. is my favorite ", after: ".", answer: "guilty pleasure" },
+        { id: "vg3", before: "She started one episode and now she is completely ", after: " the series.", answer: "hooked on" },
+        { id: "vg4", before: "We decided to ", after: " all three seasons over the weekend.", answer: "binge-watch" },
+        { id: "vg5", before: "I tried to stick to my budget, but I ", after: " and ordered dessert.", answer: "gave in to temptation" },
+        { id: "vg6", before: "I used to collect stickers at twelve, but I eventually ", after: " it.", answer: "grew out of" },
+        { id: "vg7", before: "After staring at spreadsheets all day, I just need to ", after: " for twenty minutes.", answer: "zone out" },
+        { id: "vg8", before: "A hot shower and quiet music help me ", after: " before bed.", answer: "unwind" }
+      ];
+
+      const vocabMcqItems = [
+        {
+          id: "vm1",
+          prompt: "Eating plain vanilla cake straight from the box after midnight is his ____.",
+          options: ["secret indulgence", "zone out", "grow out of"],
+          answer: "secret indulgence"
+        },
+        {
+          id: "vm2",
+          prompt: "Around 11 p.m. I often ____ something sweet and salty at the same time.",
+          options: ["am hooked on", "have a craving for", "unwind"],
+          answer: "have a craving for"
+        },
+        {
+          id: "vm3",
+          prompt: "A few years ago I didn't care about podcasts, but now I'm really ____ true crime.",
+          options: ["into", "grown out of", "given in to"],
+          answer: "into"
+        },
+        {
+          id: "vm4",
+          prompt: "Refreshing delivery tracking every five minutes borders on ____.",
+          options: ["a soft spot for", "an unhealthy obsession", "a craving for"],
+          answer: "an unhealthy obsession"
+        }
+      ];
+
+      const grammarItems = [
+        {
+          id: "gr1",
+          sentence: "I (collect) more than 100 vinyl records over the years.",
+          options: ["Present Perfect Simple", "Present Perfect Continuous"],
+          answer: "Present Perfect Simple",
+          note: "Exact quantity/result ('more than 100') -> 've collected."
+        },
+        {
+          id: "gr2",
+          sentence: "I (collect) vinyl records since I was 18.",
+          options: ["Present Perfect Simple", "Present Perfect Continuous"],
+          answer: "Present Perfect Continuous",
+          note: "Duration from a starting point ('since I was 18') -> 've been collecting."
+        },
+        {
+          id: "gr3",
+          sentence: "I (watch) every season of this show, so no spoilers!",
+          options: ["Present Perfect Simple", "Present Perfect Continuous"],
+          answer: "Present Perfect Simple",
+          note: "Completed total ('every season') -> 've watched."
+        },
+        {
+          id: "gr4",
+          sentence: "I (watch) this show for the past three weeks.",
+          options: ["Present Perfect Simple", "Present Perfect Continuous"],
+          answer: "Present Perfect Continuous",
+          note: "Ongoing period ('for the past three weeks') -> 've been watching."
+        },
+        {
+          id: "gr5",
+          sentence: "I (spend) $500 on my hobby so far.",
+          options: ["Present Perfect Simple", "Present Perfect Continuous"],
+          answer: "Present Perfect Simple",
+          note: "Specific amount spent -> 've spent."
+        },
+        {
+          id: "gr6",
+          sentence: "I (spend) too much money on my hobby lately.",
+          options: ["Present Perfect Simple", "Present Perfect Continuous"],
+          answer: "Present Perfect Continuous",
+          note: "Recent repeated habit/trend ('lately') -> 've been spending."
+        },
+        {
+          id: "gr7",
+          sentence: "I (always love) cheesy action films.",
+          options: ["Present Perfect Simple", "Present Perfect Continuous"],
+          answer: "Present Perfect Simple",
+          note: "Stative verb ('love') is normally used in Simple, not Continuous."
+        },
+        {
+          id: "gr8",
+          sentence: "I (watch) a lot of cheesy action films recently.",
+          options: ["Present Perfect Simple", "Present Perfect Continuous"],
+          answer: "Present Perfect Continuous",
+          note: "Temporary recent viewing habit ('recently') -> 've been watching."
+        },
+        {
+          id: "gr9",
+          sentence: "She (replay) that argument in her head all morning.",
+          options: ["Present Perfect Simple", "Present Perfect Continuous"],
+          answer: "Present Perfect Continuous",
+          note: "Continuous mental repetition ('all morning') -> 's been replaying."
+        },
+        {
+          id: "gr10",
+          sentence: "How many episodes of that reality show (you / finish)?",
+          options: ["Present Perfect Simple", "Present Perfect Continuous"],
+          answer: "Present Perfect Simple",
+          note: "Completed count ('how many') -> have you finished."
+        },
+        {
+          id: "gr11",
+          sentence: "I (research) useless trivia for two hours and I still haven't stopped.",
+          options: ["Present Perfect Simple", "Present Perfect Continuous"],
+          answer: "Present Perfect Continuous",
+          note: "Ongoing duration up to now -> 've been researching."
+        },
+        {
+          id: "gr12",
+          sentence: "We (never / hide) our guilty pleasures from each other.",
+          options: ["Present Perfect Simple", "Present Perfect Continuous"],
+          answer: "Present Perfect Simple",
+          note: "Life experience with 'never' -> 've never hidden."
+        },
+        {
+          id: "gr13",
+          sentence: "He (zone out) during meetings a lot this month.",
+          options: ["Present Perfect Simple", "Present Perfect Continuous"],
+          answer: "Present Perfect Continuous",
+          note: "Repeated recent behavior ('this month') -> 's been zoning out."
+        },
+        {
+          id: "gr14",
+          sentence: "I (give in) to midnight cake cravings twice this week.",
+          options: ["Present Perfect Simple", "Present Perfect Continuous"],
+          answer: "Present Perfect Simple",
+          note: "Exact number of occurrences ('twice') -> 've given in."
+        }
+      ];
+
+      const errorItems = [
+        {
+          id: "er1",
+          wrong: "I have a soft spot in old video games.",
+          fix: "I have a soft spot for old video games.",
+          hint: "Preposition after 'soft spot'"
+        },
+        {
+          id: "er2",
+          wrong: "She has been hooked in that reality show since June.",
+          fix: "She has been hooked on that reality show since June.",
+          hint: "Collocation with 'hooked'"
+        },
+        {
+          id: "er3",
+          wrong: "I have been knowing my best friend for ten years.",
+          fix: "I have known my best friend for ten years.",
+          hint: "Stative verb in Present Perfect"
+        },
+        {
+          id: "er4",
+          wrong: "He has been collecting vinyls for 2018.",
+          fix: "He has been collecting vinyl records since 2018.",
+          hint: "Point in time vs. duration"
+        },
+        {
+          id: "er5",
+          wrong: "They have grew out of their teenage habits.",
+          fix: "They have grown out of their teenage habits.",
+          hint: "Past participle (V3) of 'grow'"
+        },
+        {
+          id: "er6",
+          wrong: "We have been binge-watched three seasons this week.",
+          fix: "We have binge-watched three seasons this week.",
+          hint: "Completed quantity -> Present Perfect Simple"
+        }
+      ];
+
+      const state = {
+        vocabGap: {},
+        vocabMcq: {},
+        grammar: {},
+        errorsInput: {},
+        errorsRevealed: {},
+        checked: {}
+      };
+
+      function normalize(str) {
+        return (str || "").toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").trim();
+      }
+
+      function renderVocabGap() {
+        const container = document.getElementById("vocab-gap-list");
+        container.innerHTML = "";
+        vocabGapItems.forEach((item, idx) => {
+          const row = document.createElement("div");
+          row.className = "p-3.5 sm:p-4 border border-[#F2D6DE] bg-white flex flex-col gap-2 print-break";
+
+          const select = document.createElement("select");
+          select.className = "px-2.5 py-1.5 border border-[#D9A7B5] bg-[#FFF7F9] text-sm text-[#3B232B] max-w-full sm:max-w-xs cursor-pointer";
+          const emptyOpt = document.createElement("option");
+          emptyOpt.value = "";
+          emptyOpt.textContent = "— select phrase —";
+          select.appendChild(emptyOpt);
+
+          PHRASE_BANK.forEach((phrase) => {
+            const opt = document.createElement("option");
+            opt.value = phrase;
+            opt.textContent = phrase;
+            select.appendChild(opt);
+          });
+
+          select.value = state.vocabGap[item.id] || "";
+          select.addEventListener("change", () => {
+            state.vocabGap[item.id] = select.value;
+            delete state.checked[item.id];
+            updateProgress();
+          });
+
+          const line = document.createElement("div");
+          line.className = "text-sm sm:text-base text-[#3B232B] leading-relaxed flex flex-wrap items-center gap-1.5";
+          line.innerHTML = `<span class="font-semibold text-[#7C5C67] mr-1">${idx + 1}.</span> ${item.before}`;
+          line.appendChild(select);
+          const afterSpan = document.createElement("span");
+          afterSpan.textContent = item.after;
+          line.appendChild(afterSpan);
+
+          const fb = document.createElement("div");
+          fb.id = `fb-${item.id}`;
+          fb.className = "text-xs hidden";
+
+          row.appendChild(line);
+          row.appendChild(fb);
+          container.appendChild(row);
+        });
+      }
+
+      function renderVocabMcq() {
+        const container = document.getElementById("vocab-mcq-list");
+        container.innerHTML = "";
+        vocabMcqItems.forEach((item, idx) => {
+          const card = document.createElement("div");
+          card.className = "p-4 border border-[#F2D6DE] bg-white space-y-2.5 print-break";
+
+          const q = document.createElement("p");
+          q.className = "text-sm sm:text-base font-medium text-[#3B232B]";
+          q.textContent = `${idx + 9}. ${item.prompt}`;
+
+          const opts = document.createElement("div");
+          opts.className = "flex flex-wrap gap-2";
+
+          item.options.forEach((optText) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "choice-btn px-3 py-1.5 text-xs sm:text-sm border border-[#D9A7B5] bg-[#FFF7F9] text-[#3B232B] cursor-pointer";
+            btn.textContent = optText;
+            if (state.vocabMcq[item.id] === optText) btn.classList.add("selected");
+
+            btn.addEventListener("click", () => {
+              state.vocabMcq[item.id] = optText;
+              delete state.checked[item.id];
+              renderVocabMcq();
+              updateProgress();
+            });
+            opts.appendChild(btn);
+          });
+
+          const fb = document.createElement("div");
+          fb.id = `fb-${item.id}`;
+          fb.className = "text-xs hidden";
+
+          card.appendChild(q);
+          card.appendChild(opts);
+          card.appendChild(fb);
+          container.appendChild(card);
+        });
+      }
+
+      function renderGrammar() {
+        const container = document.getElementById("grammar-list");
+        container.innerHTML = "";
+        grammarItems.forEach((item, idx) => {
+          const card = document.createElement("div");
+          card.className = "p-4 border border-[#F2D6DE] bg-white space-y-2.5 print-break";
+
+          const p = document.createElement("p");
+          p.className = "text-sm sm:text-base font-medium text-[#3B232B]";
+          p.textContent = `${idx + 1}. ${item.sentence}`;
+
+          const opts = document.createElement("div");
+          opts.className = "flex flex-wrap gap-2";
+
+          item.options.forEach((optText) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "choice-btn px-3.5 py-1.5 text-xs sm:text-sm border border-[#D9A7B5] bg-[#FFF7F9] text-[#3B232B] cursor-pointer";
+            btn.textContent = optText;
+            if (state.grammar[item.id] === optText) btn.classList.add("selected");
+
+            btn.addEventListener("click", () => {
+              state.grammar[item.id] = optText;
+              delete state.checked[item.id];
+              renderGrammar();
+              updateProgress();
+            });
+            opts.appendChild(btn);
+          });
+
+          const fb = document.createElement("div");
+          fb.id = `fb-${item.id}`;
+          fb.className = "text-xs hidden";
+
+          card.appendChild(p);
+          card.appendChild(opts);
+          card.appendChild(fb);
+          container.appendChild(card);
+        });
+      }
+
+      function renderErrors() {
+        const container = document.getElementById("errors-list");
+        container.innerHTML = "";
+        errorItems.forEach((item, idx) => {
+          const card = document.createElement("div");
+          card.className = "p-4 border border-[#F2D6DE] bg-white space-y-2.5 print-break";
+
+          const top = document.createElement("div");
+          top.className = "flex flex-wrap items-baseline justify-between gap-2";
+          top.innerHTML = `
+            <p class="text-sm sm:text-base text-[#3B232B]">
+              <span class="font-semibold text-[#7C5C67] mr-1">${idx + 1}.</span>
+              <span class="line-through text-[#7C5C67]">${item.wrong}</span>
+            </p>
+            <span class="text-xs text-[#7C5C67]">Hint: ${item.hint}</span>
+          `;
+
+          const row = document.createElement("div");
+          row.className = "flex flex-col sm:flex-row gap-2 no-print";
+
+          const input = document.createElement("input");
+          input.type = "text";
+          input.placeholder = "Type the corrected sentence...";
+          input.className = "flex-1 px-3 py-2 border border-[#D9A7B5] text-sm text-[#3B232B] bg-[#FFF7F9]";
+          input.value = state.errorsInput[item.id] || "";
+          input.addEventListener("input", () => {
+            state.errorsInput[item.id] = input.value;
+            delete state.checked[item.id];
+            updateProgress();
+          });
+
+          const revealBtn = document.createElement("button");
+          revealBtn.type = "button";
+          revealBtn.className = "px-3.5 py-2 text-xs sm:text-sm border border-[#E5B8C5] bg-white text-[#3B232B] hover:bg-[#FCE8EE] cursor-pointer whitespace-nowrap";
+          revealBtn.textContent = state.errorsRevealed[item.id] ? "Hide Fix" : "Reveal Fix";
+          revealBtn.addEventListener("click", () => {
+            state.errorsRevealed[item.id] = !state.errorsRevealed[item.id];
+            renderErrors();
+            if (Object.prototype.hasOwnProperty.call(state.checked, item.id)) checkErrors();
+          });
+
+          row.appendChild(input);
+          row.appendChild(revealBtn);
+
+          const fb = document.createElement("div");
+          fb.id = `fb-${item.id}`;
+          fb.className = "text-xs hidden";
+
+          const revealBox = document.createElement("div");
+          revealBox.className = `reveal-panel text-xs sm:text-sm text-[#3B232B] bg-[#FFF7F9] border-l-2 border-[#C94A6A] px-3 py-2 ${state.errorsRevealed[item.id] ? "" : "hidden"}`;
+          revealBox.textContent = `Model correction: ${item.fix}`;
+
+          card.appendChild(top);
+          card.appendChild(row);
+          card.appendChild(fb);
+          card.appendChild(revealBox);
+          container.appendChild(card);
+        });
+      }
+
+      function showFeedback(id, ok, message) {
+        const el = document.getElementById(`fb-${id}`);
+        if (!el) return;
+        el.classList.remove("hidden");
+        el.className = `text-xs px-2.5 py-1.5 border ${ok ? "feedback-ok" : "feedback-err"}`;
+        el.textContent = message;
+      }
+
+      function checkVocabGap() {
+        let right = 0;
+        vocabGapItems.forEach((item) => {
+          const val = state.vocabGap[item.id] || "";
+          const ok = val === item.answer;
+          if (ok) right += 1;
+          state.checked[item.id] = ok;
+          showFeedback(item.id, ok, ok ? "Correct." : `Expected: ${item.answer}`);
+        });
+        document.getElementById("score-vocab-gap").textContent = `Score: ${right} / ${vocabGapItems.length}`;
+        updateProgress();
+      }
+
+      function checkVocabMcq() {
+        let right = 0;
+        vocabMcqItems.forEach((item) => {
+          const val = state.vocabMcq[item.id] || "";
+          const ok = val === item.answer;
+          if (ok) right += 1;
+          state.checked[item.id] = ok;
+          showFeedback(item.id, ok, ok ? "Correct." : `Correct option: ${item.answer}`);
+        });
+        document.getElementById("score-vocab-mcq").textContent = `Score: ${right} / ${vocabMcqItems.length}`;
+        updateProgress();
+      }
+
+      function resetVocab() {
+        vocabGapItems.forEach((item) => {
+          delete state.vocabGap[item.id];
+          delete state.checked[item.id];
+        });
+        vocabMcqItems.forEach((item) => {
+          delete state.vocabMcq[item.id];
+          delete state.checked[item.id];
+        });
+        document.getElementById("score-vocab-gap").textContent = "";
+        document.getElementById("score-vocab-mcq").textContent = "";
+        renderVocabGap();
+        renderVocabMcq();
+        updateProgress();
+      }
+
+      function checkGrammar() {
+        let right = 0;
+        grammarItems.forEach((item) => {
+          const val = state.grammar[item.id] || "";
+          const ok = val === item.answer;
+          if (ok) right += 1;
+          state.checked[item.id] = ok;
+          showFeedback(item.id, ok, ok ? `Correct — ${item.note}` : `${item.answer} — ${item.note}`);
+        });
+        document.getElementById("score-grammar").textContent = `Score: ${right} / ${grammarItems.length}`;
+        updateProgress();
+      }
+
+      function resetGrammar() {
+        grammarItems.forEach((item) => {
+          delete state.grammar[item.id];
+          delete state.checked[item.id];
+        });
+        document.getElementById("score-grammar").textContent = "";
+        renderGrammar();
+        updateProgress();
+      }
+
+      function checkErrors() {
+        let right = 0;
+        errorItems.forEach((item) => {
+          const raw = normalize(state.errorsInput[item.id]);
+          const target = normalize(item.fix);
+          const ok = raw.length > 0 && (raw === target || raw.includes(normalize(item.fix.replace(/\.$/, ""))));
+          if (ok) right += 1;
+          state.checked[item.id] = ok;
+          showFeedback(item.id, ok, ok ? "Good correction." : `Check against: ${item.fix}`);
+        });
+        document.getElementById("score-errors").textContent = `Score: ${right} / ${errorItems.length}`;
+        updateProgress();
+      }
+
+      function resetErrors() {
+        errorItems.forEach((item) => {
+          delete state.errorsInput[item.id];
+          delete state.errorsRevealed[item.id];
+          delete state.checked[item.id];
+        });
+        document.getElementById("score-errors").textContent = "";
+        renderErrors();
+        updateProgress();
+      }
+
+      function updateProgress() {
+        const total = vocabGapItems.length + vocabMcqItems.length + grammarItems.length + errorItems.length;
+        const checkedKeys = Object.keys(state.checked);
+        const correctCount = checkedKeys.filter((k) => state.checked[k] === true).length;
+        const pct = Math.round((checkedKeys.length / total) * 100);
+        document.getElementById("progress-label").textContent = `${correctCount} / ${total} correct (${checkedKeys.length} checked)`;
+        document.getElementById("progress-bar").style.width = `${pct}%`;
+      }
+
+      // Exercise-level Check buttons
+      document.getElementById("check-vocab-gap-btn").addEventListener("click", checkVocabGap);
+      document.getElementById("check-vocab-mcq-btn").addEventListener("click", checkVocabMcq);
+      document.getElementById("check-grammar-btn").addEventListener("click", checkGrammar);
+      document.getElementById("check-errors-btn").addEventListener("click", checkErrors);
+
+      // Section-level Reset buttons
+      document.getElementById("reset-vocab-btn").addEventListener("click", resetVocab);
+      document.getElementById("reset-grammar-btn").addEventListener("click", resetGrammar);
+      document.getElementById("reset-errors-btn").addEventListener("click", resetErrors);
+
+      // Global Check All / Reset All
+      document.getElementById("check-all-btn").addEventListener("click", () => {
+        checkVocabGap();
+        checkVocabMcq();
+        checkGrammar();
+        checkErrors();
+      });
+
+      document.getElementById("reset-all-btn").addEventListener("click", () => {
+        resetVocab();
+        resetGrammar();
+        resetErrors();
+      });
+
+      // Answer key toggles
+      function bindKeyToggle(btnId, panelId, showLabel, hideLabel) {
+        document.getElementById(btnId).addEventListener("click", () => {
+          const panel = document.getElementById(panelId);
+          const btn = document.getElementById(btnId);
+          const isHidden = panel.classList.toggle("hidden");
+          btn.textContent = isHidden ? showLabel : hideLabel;
+        });
+      }
+
+      bindKeyToggle("toggle-vocab-gap-key-btn", "vocab-gap-key-panel", "Show Answer Key", "Hide Answer Key");
+      bindKeyToggle("toggle-vocab-mcq-key-btn", "vocab-mcq-key-panel", "Show Answer Key", "Hide Answer Key");
+      bindKeyToggle("toggle-grammar-key-btn", "grammar-key-panel", "Show Reference Note", "Hide Reference Note");
+      bindKeyToggle("toggle-errors-key-btn", "errors-key-panel", "Show Answer Key", "Hide Answer Key");
+
+      document.getElementById("print-btn").addEventListener("click", () => {
+        window.print();
+      });
+
+      // Initial render
+      renderVocabGap();
+      renderVocabMcq();
+      renderGrammar();
+      renderErrors();
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
